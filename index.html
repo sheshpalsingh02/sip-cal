@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIP Calculator - Free SIP Return Calculator India 2025</title>
+  <meta name="description" content="Calculate SIP returns instantly. Find out how much your monthly SIP will grow with our free SIP calculator. Includes step-up SIP, year-wise growth table and lump sum comparison." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is SIP?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "SIP stands for Systematic Investment Plan, a disciplined way to invest fixed amounts regularly into mutual funds. It helps investors build wealth over time by investing every month instead of trying to time the market."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is SIP return calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "SIP return is calculated using the future value of a series of monthly investments at an assumed annual rate. The calculator uses a monthly compound formula to estimate returns based on monthly contribution, rate of return and investment period."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is SIP better than FD in India?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "SIP can offer higher long-term growth compared to fixed deposits because it invests in equity funds with potential for compounding returns. However, SIPs carry market risk while FDs offer guaranteed returns, so the right choice depends on your risk profile and investment horizon."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is step-up SIP?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Step-up SIP is a plan where your monthly investment increases by a fixed percentage each year. This helps your savings keep pace with income growth and can significantly boost wealth creation over the long term."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a good monthly SIP amount to start with?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A good starting SIP amount is one you can commit to comfortably every month without stretching your budget. Many investors in India start with ₹5,000 or less and gradually increase the contribution as their income grows."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "DM Sans", sans-serif;
+      background: #ffffff;
+      color: #111110;
+      --surface: #f0f7ff;
+      --accent: #2563eb;
+      --success: #16a34a;
+      --muted: #6b7280;
+      --radius: 12px;
+      --border: #dbeafe;
+      --shadow: 0 18px 42px rgba(17, 17, 16, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #ffffff;
+      color: #111110;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .brand {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand strong {
+      font-family: "Syne", sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: -0.03em;
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .hero {
+      padding: 32px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-family: "Syne", sans-serif;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .card {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-family: "Syne", sans-serif;
+      font-size: 1.2rem;
+    }
+
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: 1fr;
+    }
+
+    .grid-3 {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: 1fr;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .metric-card strong {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .metric-card span {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .metric-card.large {
+      background: #ecfdf5;
+      color: var(--success);
+    }
+
+    .input-group {
+      margin-bottom: 22px;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .input-row label {
+      font-weight: 600;
+      color: #111110;
+    }
+
+    .input-row small {
+      color: var(--muted);
+    }
+
+    .range-control {
+      display: grid;
+      gap: 10px;
+    }
+
+    .range-control input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .range-control input[type="number"] {
+      width: 100%;
+      max-width: 140px;
+      border: 1px solid #d1d5db;
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      font-size: 1rem;
+      color: #111110;
+      background: white;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border-radius: var(--radius);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 18px;
+    }
+
+    .toggle-row label {
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      display: inline-block;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      border-radius: 999px;
+      background: #d1d5db;
+      transition: background 0.2s ease;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: white;
+      transition: transform 0.2s ease;
+    }
+
+    .switch input:checked + .slider {
+      background: var(--accent);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(20px);
+    }
+
+    .notice {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .chart-panel {
+      display: grid;
+      gap: 20px;
+    }
+
+    .chart-wrap {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .chart-wrap .section-title {
+      margin-bottom: 16px;
+    }
+
+    .chart-canvas-wrap {
+      position: relative;
+      min-height: 280px;
+      height: 320px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+    }
+
+    th,
+    td {
+      padding: 14px 12px;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+      color: #111110;
+      font-size: 0.95rem;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    tbody tr.final-row td {
+      font-weight: 700;
+      background: #eff6ff;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: white;
+      background: var(--accent);
+      width: fit-content;
+    }
+
+    .comparison-badge {
+      margin-top: 14px;
+    }
+
+    .comparison-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .comparison-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px;
+      min-height: 200px;
+      border: 1px solid var(--border);
+    }
+
+    .comparison-card h3 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .comparison-card p {
+      margin: 0 0 6px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .comparison-card strong {
+      display: block;
+      margin-top: 12px;
+      font-size: 1.35rem;
+    }
+
+    .faq-item {
+      margin-bottom: 18px;
+    }
+
+    .faq-item summary {
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      background: #f8fafc;
+      color: #111110;
+    }
+
+    .faq-item p {
+      margin: 0;
+      padding: 0 16px 16px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    footer {
+      text-align: center;
+      padding-top: 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .primary-button {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: var(--radius);
+      background: var(--accent);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .primary-button:focus-visible,
+    input:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid rgba(37, 99, 235, 0.28);
+      outline-offset: 2px;
+    }
+
+    .step-up-panel[hidden] {
+      display: none;
+    }
+
+    @media (min-width: 720px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .comparison-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .chart-panel {
+        grid-template-columns: 1.5fr 1fr;
+      }
+
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="top-nav">
+      <div class="brand">
+        <strong>SIP Calculator</strong>
+        <span>Plan your wealth</span>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">SIP Calculator</h1>
+      <p>Use this free SIP calculator to estimate how much your monthly investments can grow in India. Check year-wise growth, compare SIP versus lump sum, and understand the impact of step-up SIP.</p>
+    </section>
+
+    <section class="card" aria-labelledby="calculator-title">
+      <div class="section-title">
+        <h2 id="calculator-title">SIP Calculator</h2>
+        <p>Dynamic input with live returns for Indian investors.</p>
+      </div>
+
+      <div class="input-group">
+        <div class="input-row">
+          <label for="sipAmount">Monthly SIP Amount (₹)</label>
+          <small id="sipAmountLabel">₹5,000</small>
+        </div>
+        <div class="range-control">
+          <input id="sipAmount" type="range" min="500" max="200000" step="500" value="5000" />
+          <input id="sipAmountNumber" type="number" min="500" max="200000" step="500" value="5000" />
+        </div>
+      </div>
+
+      <div class="input-group">
+        <div class="input-row">
+          <label for="annualReturn">Expected Annual Return (%)</label>
+          <small id="annualReturnLabel">12%</small>
+        </div>
+        <div class="range-control">
+          <input id="annualReturn" type="range" min="1" max="30" step="0.5" value="12" />
+          <input id="annualReturnNumber" type="number" min="1" max="30" step="0.5" value="12" />
+        </div>
+      </div>
+
+      <div class="input-group">
+        <div class="input-row">
+          <label for="investmentPeriod">Investment Period</label>
+          <small id="periodLabel">10 years</small>
+        </div>
+        <div class="range-control">
+          <input id="investmentPeriod" type="range" min="1" max="40" step="1" value="10" />
+          <input id="investmentPeriodNumber" type="number" min="1" max="40" step="1" value="10" />
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <label for="stepUpToggle">Step-up SIP</label>
+        <label class="switch">
+          <input id="stepUpToggle" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div id="stepUpPanel" class="step-up-panel" hidden>
+        <div class="input-group">
+          <div class="input-row">
+            <label for="stepUpRate">Annual Increase (%)</label>
+            <small id="stepUpRateLabel">10%</small>
+          </div>
+          <div class="range-control">
+            <input id="stepUpRate" type="range" min="0" max="50" step="0.5" value="10" />
+            <input id="stepUpRateNumber" type="number" min="0" max="50" step="0.5" value="10" />
+          </div>
+        </div>
+        <p class="notice">Enable step-up SIP to increase your monthly investment every year by a fixed percentage.</p>
+      </div>
+    </section>
+
+    <section class="grid-3" aria-labelledby="results-title">
+      <div class="metric-card">
+        <strong>Total Invested Amount</strong>
+        <span id="investedValue">₹0</span>
+      </div>
+      <div class="metric-card">
+        <strong>Estimated Returns</strong>
+        <span id="returnsValue">₹0</span>
+      </div>
+      <div class="metric-card large">
+        <strong>Total Value</strong>
+        <span id="totalValue">₹0</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>Growth and Comparison</h2>
+        <p id="growthRatio">Your money grew 0x</p>
+      </div>
+      <div class="chart-panel">
+        <div class="chart-wrap">
+          <div class="chart-canvas-wrap">
+            <canvas id="growthChart" aria-label="SIP and returns doughnut chart"></canvas>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <div class="section-title">
+            <h2>Year-wise Growth</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Year</th>
+                  <th>Invested So Far</th>
+                  <th>Returns So Far</th>
+                  <th>Total Value</th>
+                </tr>
+              </thead>
+              <tbody id="growthTable"></tbody>
+            </table>
+          </div>
+          <button id="expandYears" class="primary-button" type="button">Show all years</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="comparison-title">
+      <div class="section-title">
+        <h2 id="comparison-title">SIP vs Lump Sum Comparison</h2>
+        <p>See how your monthly SIP stacks up against a one-time investment.</p>
+      </div>
+      <div class="comparison-grid">
+        <div class="comparison-card">
+          <h3>SIP Result</h3>
+          <p>Total invested over time</p>
+          <strong id="sipFinalValue">₹0</strong>
+          <p id="sipTotalInvested">Invested amount: ₹0</p>
+          <p id="sipEstimatedReturns">Estimated returns: ₹0</p>
+        </div>
+        <div class="comparison-card">
+          <h3>Lump Sum Result</h3>
+          <p>One-time investment at the same rate</p>
+          <strong id="lumpSumValue">₹0</strong>
+          <p id="lumpSumInvested">Invested amount: ₹0</p>
+          <p id="lumpSumReturn">Returns: ₹0</p>
+          <div id="comparisonBadge" class="badge comparison-badge">Better option</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="faq-title">
+      <div class="section-title">
+        <h2 id="faq-title">Frequently Asked Questions</h2>
+        <p>Common SIP questions answered clearly for investors in India.</p>
+      </div>
+      <div class="faq-item">
+        <details>
+          <summary>What is SIP?</summary>
+          <p>A SIP is a systematic investment plan where you invest a fixed amount every month into mutual funds. It helps you stay disciplined and build wealth gradually through rupee cost averaging.</p>
+        </details>
+      </div>
+      <div class="faq-item">
+        <details>
+          <summary>How is SIP return calculated?</summary>
+          <p>The SIP return is computed based on the future value of monthly contributions compounded at the expected annual rate. This calculator uses standard financial formulas to show you projected returns and the total value at the end of the period.</p>
+        </details>
+      </div>
+      <div class="faq-item">
+        <details>
+          <summary>Is SIP better than FD in India?</summary>
+          <p>SIP can deliver higher returns than fixed deposits over the long term but comes with market risk. FDs offer fixed interest, while SIPs benefit from equity market growth and compounding over the investment horizon.</p>
+        </details>
+      </div>
+      <div class="faq-item">
+        <details>
+          <summary>What is step-up SIP?</summary>
+          <p>Step-up SIP increases your monthly contribution each year by a fixed percentage. It helps you invest more as your income grows, boosting future returns and building a larger corpus.</p>
+        </details>
+      </div>
+      <div class="faq-item">
+        <details>
+          <summary>What is a good monthly SIP amount to start with?</summary>
+          <p>Start with an amount that fits your monthly budget and saves consistently. Many investors in India begin with ₹5,000 and gradually increase contributions as their financial situation improves.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <p>Free SIP Calculator for Indian investors with step-up SIP & lump sum comparison.</p>
+    </footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>
+    const formatCurrency = value => new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      maximumFractionDigits: 0,
+    }).format(value);
+
+    const qs = selector => document.querySelector(selector);
+    const sipAmount = qs('#sipAmount');
+    const sipAmountNumber = qs('#sipAmountNumber');
+    const annualReturn = qs('#annualReturn');
+    const annualReturnNumber = qs('#annualReturnNumber');
+    const investmentPeriod = qs('#investmentPeriod');
+    const investmentPeriodNumber = qs('#investmentPeriodNumber');
+    const stepUpToggle = qs('#stepUpToggle');
+    const stepUpPanel = qs('#stepUpPanel');
+    const stepUpRate = qs('#stepUpRate');
+    const stepUpRateNumber = qs('#stepUpRateNumber');
+    const sipAmountLabel = qs('#sipAmountLabel');
+    const annualReturnLabel = qs('#annualReturnLabel');
+    const periodLabel = qs('#periodLabel');
+    const stepUpRateLabel = qs('#stepUpRateLabel');
+    const investedValue = qs('#investedValue');
+    const returnsValue = qs('#returnsValue');
+    const totalValue = qs('#totalValue');
+    const growthRatio = qs('#growthRatio');
+    const growthTable = qs('#growthTable');
+    const expandYears = qs('#expandYears');
+    const sipFinalValue = qs('#sipFinalValue');
+    const sipTotalInvested = qs('#sipTotalInvested');
+    const sipEstimatedReturns = qs('#sipEstimatedReturns');
+    const lumpSumValue = qs('#lumpSumValue');
+    const lumpSumInvested = qs('#lumpSumInvested');
+    const lumpSumReturn = qs('#lumpSumReturn');
+    const comparisonBadge = qs('#comparisonBadge');
+
+    const chartCtx = qs('#growthChart').getContext('2d');
+
+    const data = {
+      labels: ['Invested Amount', 'Estimated Returns'],
+      datasets: [{
+        data: [1, 1],
+        backgroundColor: ['#2563eb', '#16a34a'],
+        hoverOffset: 4,
+        borderWidth: 0,
+      }],
+    };
+
+    const growthChart = new Chart(chartCtx, {
+      type: 'doughnut',
+      data,
+      options: {
+        plugins: {
+          legend: { position: 'bottom', labels: { color: '#334155', boxWidth: 14, boxHeight: 14 } },
+        },
+        cutout: '62%',
+        animation: false,
+      },
+    });
+
+    const calculateSIP = (monthly, annualRate, years) => {
+      const r = annualRate / 12 / 100;
+      const n = years * 12;
+      if (r === 0) {
+        const total = monthly * n;
+        return { total, invested: total, returns: 0 };
+      }
+      const fv = monthly * ((Math.pow(1 + r, n) - 1) / r) * (1 + r);
+      const invested = monthly * n;
+      return { total: fv, invested, returns: fv - invested };
+    };
+
+    const calculateStepUpSIP = (monthly, annualRate, years, annualIncrease) => {
+      let total = 0;
+      let invested = 0;
+      const r = annualRate / 12 / 100;
+      let currentMonthly = monthly;
+      for (let year = 1; year <= years; year++) {
+        for (let month = 1; month <= 12; month++) {
+          total = (total + currentMonthly) * (1 + r);
+          invested += currentMonthly;
+        }
+        currentMonthly *= 1 + annualIncrease / 100;
+      }
+      return { total, invested, returns: total - invested };
+    };
+
+    const buildGrowthRows = (monthly, annualRate, years, stepUp, annualIncrease) => {
+      const rows = [];
+      let yearInvested = 0;
+      let yearReturn = 0;
+      let currentMonthly = monthly;
+      const monthlyRate = annualRate / 12 / 100;
+      let value = 0;
+      for (let year = 1; year <= years; year++) {
+        for (let month = 1; month <= 12; month++) {
+          value = (value + currentMonthly) * (1 + monthlyRate);
+          yearInvested += currentMonthly;
+          yearReturn = value - yearInvested;
+        }
+        rows.push({
+          year,
+          invested: yearInvested,
+          returns: yearReturn,
+          total: value,
+        });
+        if (stepUp) {
+          currentMonthly *= 1 + annualIncrease / 100;
+        }
+      }
+      return rows;
+    };
+
+    const updateComparison = (sip, lumpSum) => {
+      sipFinalValue.textContent = formatCurrency(sip.total);
+      sipTotalInvested.textContent = `Invested amount: ${formatCurrency(sip.invested)}`;
+      sipEstimatedReturns.textContent = `Estimated returns: ${formatCurrency(sip.returns)}`;
+      lumpSumValue.textContent = formatCurrency(lumpSum.total);
+      lumpSumInvested.textContent = `Invested amount: ${formatCurrency(lumpSum.invested)}`;
+      lumpSumReturn.textContent = `Returns: ${formatCurrency(lumpSum.returns)}`;
+      if (sip.total >= lumpSum.total) {
+        comparisonBadge.textContent = 'SIP performs better';
+        comparisonBadge.style.background = 'var(--accent)';
+      } else {
+        comparisonBadge.textContent = 'Lump sum performs better';
+        comparisonBadge.style.background = 'var(--success)';
+      }
+    };
+
+    const updateChart = (invested, returns) => {
+      growthChart.data.datasets[0].data = [invested, returns];
+      growthChart.update('none');
+    };
+
+    const renderGrowthTable = (rows) => {
+      growthTable.innerHTML = '';
+      rows.forEach((row, index) => {
+        const tr = document.createElement('tr');
+        if (index === rows.length - 1) tr.className = 'final-row';
+        if (index >= 5) tr.hidden = true;
+        tr.innerHTML = `
+          <td>${row.year}</td>
+          <td>${formatCurrency(row.invested)}</td>
+          <td>${formatCurrency(row.returns)}</td>
+          <td>${formatCurrency(row.total)}</td>
+        `;
+        growthTable.appendChild(tr);
+      });
+      expandYears.hidden = rows.length <= 5;
+      expandYears.textContent = 'Show all years';
+    };
+
+    const updateResults = () => {
+      const monthly = Number(sipAmount.value);
+      const annual = Number(annualReturn.value);
+      const years = Number(investmentPeriod.value);
+      const stepUp = stepUpToggle.checked;
+      const increase = Number(stepUpRate.value);
+
+      sipAmountLabel.textContent = formatCurrency(monthly);
+      annualReturnLabel.textContent = `${annual}%`;
+      periodLabel.textContent = `${years} years`;
+      stepUpRateLabel.textContent = `${increase}%`;
+
+      const sipResult = stepUp
+        ? calculateStepUpSIP(monthly, annual, years, increase)
+        : calculateSIP(monthly, annual, years);
+      const lumpSumPrincipal = sipResult.invested;
+      const lumpSumResult = {
+        total: lumpSumPrincipal * Math.pow(1 + annual / 100, years),
+        invested: lumpSumPrincipal,
+      };
+      lumpSumResult.returns = lumpSumResult.total - lumpSumResult.invested;
+
+      investedValue.textContent = formatCurrency(sipResult.invested);
+      returnsValue.textContent = formatCurrency(sipResult.returns);
+      totalValue.textContent = formatCurrency(sipResult.total);
+      growthRatio.textContent = `Your money grew ${(sipResult.total / sipResult.invested).toFixed(1)}x`;
+
+      updateChart(sipResult.invested, sipResult.returns);
+      updateComparison(sipResult, lumpSumResult);
+      renderGrowthTable(buildGrowthRows(monthly, annual, years, stepUp, increase));
+    };
+
+    const bindSync = (rangeEl, numberEl, labelEl, suffix = '', isCurrency = false) => {
+      const clampValue = value => {
+        const min = Number(rangeEl.min);
+        const max = Number(rangeEl.max);
+        const fallback = Number(rangeEl.defaultValue || rangeEl.value || min);
+        const numeric = Number.isFinite(Number(value)) ? Number(value) : fallback;
+        return Math.min(max, Math.max(min, numeric));
+      };
+
+      const update = source => {
+        const value = clampValue(source.value);
+        if (source === rangeEl) {
+          numberEl.value = value;
+        } else {
+          rangeEl.value = value;
+          numberEl.value = value;
+        }
+        rangeEl.value = value;
+        const display = isCurrency ? formatCurrency(value) : `${value}${suffix}`;
+        labelEl.textContent = display;
+        updateResults();
+      };
+      rangeEl.addEventListener('input', () => update(rangeEl));
+      numberEl.addEventListener('input', () => update(numberEl));
+    };
+
+    bindSync(sipAmount, sipAmountNumber, sipAmountLabel, '', true);
+    bindSync(annualReturn, annualReturnNumber, annualReturnLabel, '%');
+    bindSync(investmentPeriod, investmentPeriodNumber, periodLabel, ' years');
+    bindSync(stepUpRate, stepUpRateNumber, stepUpRateLabel, '%');
+
+    stepUpToggle.addEventListener('change', () => {
+      stepUpPanel.hidden = !stepUpToggle.checked;
+      updateResults();
+    });
+
+    expandYears.addEventListener('click', () => {
+      const hiddenRows = Array.from(growthTable.querySelectorAll('tr')).slice(5);
+      const isHidden = hiddenRows.some(row => row.hidden);
+      hiddenRows.forEach(row => row.hidden = !isHidden);
+      expandYears.textContent = isHidden ? 'Show less' : 'Show all years';
+    });
+
+    updateResults();
+  </script>
+</body>
+</html>
