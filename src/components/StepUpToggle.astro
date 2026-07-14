@@ -1,0 +1,121 @@
+---
+// StepUpToggle.astro - Toggle switch for step-up SIP
+interface Props {
+  enabled?: boolean;
+}
+
+const { enabled = false } = Astro.props;
+---
+
+<div class="toggle-row">
+  <label for="stepUpToggle">Step-up SIP</label>
+  <label class="switch">
+    <input
+      id="stepUpToggle"
+      type="checkbox"
+      checked={enabled}
+      aria-label="Enable step-up SIP"
+      aria-describedby="stepUpDescription"
+    />
+    <span class="slider" aria-hidden="true"></span>
+  </label>
+</div>
+
+<div id="stepUpDescription" class="sr-only">
+  When enabled, your monthly investment increases by a fixed percentage each year, helping you build wealth faster.
+</div>
+
+<script>
+// Dispatch toggle event
+const toggle = document.querySelector('#stepUpToggle');
+if (toggle) {
+  toggle.addEventListener('change', () => {
+    window.dispatchEvent(
+      new CustomEvent('calculatorUpdate', {
+        detail: { id: 'stepUpToggle', value: toggle.checked }
+      })
+    );
+  });
+}
+</script>
+
+<style>
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: #f8fafc;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 18px;
+  }
+
+  .toggle-row label {
+    margin: 0;
+    font-weight: 600;
+    color: #111110;
+  }
+
+  .switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    display: inline-block;
+    cursor: pointer;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    border-radius: 999px;
+    background: #d1d5db;
+    transition: background 0.2s ease;
+  }
+
+  .slider::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: white;
+    transition: transform 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .switch input:checked + .slider {
+    background: #2563eb;
+  }
+
+  .switch input:checked + .slider::before {
+    transform: translateX(20px);
+  }
+
+  .switch input:focus-visible + .slider {
+    outline: 3px solid rgba(37, 99, 235, 0.28);
+    outline-offset: 2px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+</style>

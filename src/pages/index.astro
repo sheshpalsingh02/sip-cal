@@ -1,0 +1,243 @@
+---
+// index.astro - Main calculator page with continuous flow
+import Layout from '../layouts/Layout.astro';
+import Inputs from '../components/Inputs.astro';
+import StepUpToggle from '../components/StepUpToggle.astro';
+import Results from '../components/Results.astro';
+import GrowthChart from '../components/GrowthChart.astro';
+import GrowthTable from '../components/GrowthTable.astro';
+import Comparison from '../components/Comparison.astro';
+import FAQ from '../components/FAQ.astro';
+import {
+  calculateSIP,
+  calculateStepUpSIP,
+  calculateLumpSum,
+  buildGrowthTable,
+  calculateGrowthMultiple,
+  getComparisonWinner
+} from '../utils/calculations';
+
+// Default values for server-side pre-rendering
+const sipAmount = 5000;
+const annualReturn = 12;
+const investmentPeriod = 10;
+const stepUpEnabled = false;
+const stepUpRate = 10;
+
+// Calculate initial results for display
+const sipResult = calculateSIP(sipAmount, annualReturn, investmentPeriod);
+const lumpSumResult = calculateLumpSum(sipResult.invested, annualReturn, investmentPeriod);
+const growthRows = buildGrowthTable(sipAmount, annualReturn, investmentPeriod, stepUpEnabled, stepUpRate);
+const growthMultiple = calculateGrowthMultiple(sipResult.total, sipResult.invested);
+const winner = getComparisonWinner(sipResult.total, lumpSumResult.total);
+---
+
+<Layout
+  title="SIP Calculator - Free SIP Return Calculator India 2025"
+  description="Calculate SIP returns instantly. Find out how much your monthly SIP will grow with our free SIP calculator. Includes step-up SIP, year-wise growth table and lump sum comparison."
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title">SIP Calculator</h1>
+    <p>
+      Use this free SIP calculator to estimate how much your monthly investments can grow in India. Check year-wise growth,
+      compare SIP versus lump sum, and understand the impact of step-up SIP.
+    </p>
+  </section>
+
+  <section class="card" aria-labelledby="calculator-title">
+    <div class="section-title">
+      <h2 id="calculator-title">SIP Calculator</h2>
+      <p>Dynamic input with live returns for Indian investors.</p>
+    </div>
+
+    <Inputs
+      id="sipAmount"
+      label="Monthly SIP Amount (₹)"
+      min={500}
+      max={200000}
+      step={500}
+      value={sipAmount}
+      isCurrency={true}
+    />
+
+    <Inputs
+      id="annualReturn"
+      label="Expected Annual Return (%)"
+      min={1}
+      max={30}
+      step={0.5}
+      value={annualReturn}
+      suffix="%"
+    />
+
+    <Inputs
+      id="investmentPeriod"
+      label="Investment Period"
+      min={1}
+      max={40}
+      step={1}
+      value={investmentPeriod}
+      suffix=" years"
+    />
+
+    <StepUpToggle enabled={stepUpEnabled} />
+
+    <div id="stepUpPanel" hidden>
+      <Inputs
+        id="stepUpRate"
+        label="Annual Increase (%)"
+        min={0}
+        max={50}
+        step={0.5}
+        value={stepUpRate}
+        suffix="%"
+        description="Enable step-up SIP to increase your monthly investment every year by a fixed percentage."
+      />
+    </div>
+  </section>
+
+  <Results
+    invested={sipResult.invested}
+    returns={sipResult.returns}
+    total={sipResult.total}
+  />
+
+  <section class="card">
+    <div class="section-title">
+      <h2>Growth and Comparison</h2>
+      <p id="growthRatio">Your money grew {growthMultiple.toFixed(1)}x</p>
+    </div>
+    <div class="chart-panel">
+      <GrowthChart />
+      <GrowthTable rows={growthRows} />
+    </div>
+  </section>
+
+  <Comparison
+    sipTotal={sipResult.total}
+    sipInvested={sipResult.invested}
+    sipReturns={sipResult.returns}
+    lumpSumTotal={lumpSumResult.total}
+    lumpSumInvested={lumpSumResult.invested}
+    lumpSumReturns={lumpSumResult.returns}
+    winner={winner}
+  />
+
+  <FAQ />
+</Layout>
+
+<script>
+// Continuous calculator flow - orchestrates all components
+import { calculateSIP, calculateStepUpSIP, buildGrowthTable, calculateLumpSum, calculateGrowthMultiple, getComparisonWinner } from '../utils/calculations';
+import { formatCurrency } from '../utils/formatters';
+
+const state = {
+  sipAmount: 5000,
+  annualReturn: 12,
+  investmentPeriod: 10,
+  stepUpEnabled: false,
+  stepUpRate: 10
+};
+
+function updateCalculations() {
+  // Perform calculations with current state
+  const sipResult = state.stepUpEnabled
+    ? calculateStepUpSIP(state.sipAmount, state.annualReturn, state.investmentPeriod, state.stepUpRate)
+    : calculateSIP(state.sipAmount, state.annualReturn, state.investmentPeriod);
+
+  const lumpSumResult = calculateLumpSum(sipResult.invested, state.annualReturn, state.investmentPeriod);
+  const growthRows = buildGrowthTable(
+    state.sipAmount,
+    state.annualReturn,
+    state.investmentPeriod,
+    state.stepUpEnabled,
+    state.stepUpRate
+  );
+
+  // Update metrics
+  const investedEl = document.querySelector('#investedValue');
+  const returnsEl = document.querySelector('#returnsValue');
+  const totalEl = document.querySelector('#totalValue');
+  const growthRatioEl = document.querySelector('#growthRatio');
+
+  if (investedEl) investedEl.textContent = formatCurrency(sipResult.invested);
+  if (returnsEl) returnsEl.textContent = formatCurrency(sipResult.returns);
+  if (totalEl) totalEl.textContent = formatCurrency(sipResult.total);
+
+  const multiple = calculateGrowthMultiple(sipResult.total, sipResult.invested);
+  if (growthRatioEl) growthRatioEl.textContent = `Your money grew ${multiple.toFixed(1)}x`;
+
+  // Update comparison
+  const sipFinalValue = document.querySelector('#sipFinalValue');
+  const sipTotalInvested = document.querySelector('#sipTotalInvested');
+  const sipEstimatedReturns = document.querySelector('#sipEstimatedReturns');
+  const lumpSumValue = document.querySelector('#lumpSumValue');
+  const lumpSumInvested = document.querySelector('#lumpSumInvested');
+  const lumpSumReturn = document.querySelector('#lumpSumReturn');
+  const comparisonBadge = document.querySelector('#comparisonBadge');
+
+  if (sipFinalValue) sipFinalValue.textContent = formatCurrency(sipResult.total);
+  if (sipTotalInvested) sipTotalInvested.textContent = `Invested amount: ${formatCurrency(sipResult.invested)}`;
+  if (sipEstimatedReturns) sipEstimatedReturns.textContent = `Estimated returns: ${formatCurrency(sipResult.returns)}`;
+  if (lumpSumValue) lumpSumValue.textContent = formatCurrency(lumpSumResult.total);
+  if (lumpSumInvested) lumpSumInvested.textContent = `Invested amount: ${formatCurrency(lumpSumResult.invested)}`;
+  if (lumpSumReturn) lumpSumReturn.textContent = `Returns: ${formatCurrency(lumpSumResult.returns)}`;
+
+  const winner = getComparisonWinner(sipResult.total, lumpSumResult.total);
+  if (comparisonBadge) {
+    if (winner === 'sip') {
+      comparisonBadge.textContent = '✓ SIP performs better';
+      comparisonBadge.style.background = '#2563eb';
+    } else if (winner === 'lumpsum') {
+      comparisonBadge.textContent = '✓ Lump sum performs better';
+      comparisonBadge.style.background = '#16a34a';
+    }
+  }
+
+  // Dispatch chart update event
+  window.dispatchEvent(new CustomEvent('chartUpdate', {
+    detail: { invested: sipResult.invested, returns: sipResult.returns }
+  }));
+}
+
+// Listen for calculator updates
+window.addEventListener('calculatorUpdate', (e) => {
+  const { id, value } = e.detail;
+
+  if (id === 'sipAmount') state.sipAmount = value;
+  else if (id === 'annualReturn') state.annualReturn = value;
+  else if (id === 'investmentPeriod') state.investmentPeriod = value;
+  else if (id === 'stepUpRate') state.stepUpRate = value;
+  else if (id === 'stepUpToggle') {
+    state.stepUpEnabled = value;
+    const stepUpPanel = document.querySelector('#stepUpPanel');
+    if (stepUpPanel) stepUpPanel.hidden = !value;
+  }
+
+  // Continuous flow - always update
+  updateCalculations();
+});
+</script>
+
+<style>
+  .section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .section-title h2 {
+    margin: 0;
+    font-family: "Syne", sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .section-title p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 0.95rem;
+  }
+</style>
