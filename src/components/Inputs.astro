@@ -1,0 +1,218 @@
+---
+// Inputs.astro - Synchronized range + number inputs
+// Maintains continuous flow without interruption
+interface Props {
+  id: string;
+  label: string;
+  min: number;
+  max: number;
+  step: number;
+  value: number;
+  suffix?: string;
+  isCurrency?: boolean;
+  description?: string;
+}
+
+const {
+  id,
+  label,
+  min,
+  max,
+  step,
+  value,
+  suffix = '',
+  isCurrency = false,
+  description = ''
+} = Astro.props;
+
+const numberId = `${id}Number`;
+const labelId = `${id}Label`;
+---
+
+<div class="input-group">
+  <div class="input-row">
+    <label for={id}>{label}</label>
+    <small id={labelId} role="status" aria-live="polite" aria-atomic="true">
+      {isCurrency ? `₹${value.toLocaleString('en-IN')}` : `${value}${suffix}`}
+    </small>
+  </div>
+  
+  <div class="range-control">
+    <input
+      id={id}
+      type="range"
+      {min}
+      {max}
+      {step}
+      value={value}
+      class="range-input"
+      aria-labelledby={labelId}
+      aria-label={`${label} slider`}
+      data-sync={id}
+    />
+    
+    <input
+      id={numberId}
+      type="number"
+      {min}
+      {max}
+      {step}
+      value={value}
+      class="number-input"
+      aria-label={`${label} number input`}
+      data-sync={id}
+    />
+  </div>
+  
+  {description && <p class="notice">{description}</p>}
+</div>
+
+<script define:vars={{ id, numberId, labelId, suffix, isCurrency }}>
+// Continuous input synchronization with no breaks
+const rangeInput = document.querySelector(`#${id}`);
+const numberInput = document.querySelector(`#${numberId}`);
+const label = document.querySelector(`#${labelId}`);
+
+if (rangeInput && numberInput && label) {
+  const MIN = Number(rangeInput.min);
+  const MAX = Number(rangeInput.max);
+  const STEP = Number(rangeInput.step);
+
+  // Clamp and snap value to valid range
+  function clampAndSnap(val) {
+    const num = Number(val);
+    if (!Number.isFinite(num)) return rangeInput.value;
+    const snapped = Math.round((num - MIN) / STEP) * STEP + MIN;
+    return Math.min(MAX, Math.max(MIN, snapped));
+  }
+
+  // Update label with formatted value
+  function updateLabel(val) {
+    const num = Number(val);
+    if (isCurrency) {
+      label.textContent = `₹${num.toLocaleString('en-IN')}`;
+    } else {
+      label.textContent = `${num}${suffix}`;
+    }
+  }
+
+  // Sync all inputs and trigger custom event
+  function syncInputs(source) {
+    const clamped = clampAndSnap(source.value);
+    rangeInput.value = clamped;
+    numberInput.value = clamped;
+    updateLabel(clamped);
+    
+    // Dispatch event for parent component to react
+    window.dispatchEvent(
+      new CustomEvent('calculatorUpdate', {
+        detail: { id, value: Number(clamped) }
+      })
+    );
+  }
+
+  // Listen without blocking
+  rangeInput.addEventListener('input', () => syncInputs(rangeInput), { passive: true });
+  numberInput.addEventListener('input', () => syncInputs(numberInput), { passive: true });
+}
+</script>
+
+<style>
+  .input-group {
+    margin-bottom: 22px;
+  }
+
+  .input-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+
+  .input-row label {
+    font-weight: 600;
+    color: #111110;
+    margin: 0;
+  }
+
+  .input-row small {
+    color: #6b7280;
+    font-size: 0.95rem;
+  }
+
+  .range-control {
+    display: grid;
+    gap: 10px;
+  }
+
+  .range-input {
+    width: 100%;
+    accent-color: #2563eb;
+    height: 8px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .range-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #2563eb;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.2s ease;
+  }
+
+  .range-input::-webkit-slider-thumb:active {
+    box-shadow: 0 4px 8px rgba(37, 99, 235, 0.3);
+  }
+
+  .range-input::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #2563eb;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.2s ease;
+  }
+
+  .range-input::-moz-range-thumb:active {
+    box-shadow: 0 4px 8px rgba(37, 99, 235, 0.3);
+  }
+
+  .range-input:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.28);
+    outline-offset: 2px;
+  }
+
+  .number-input {
+    width: 100%;
+    max-width: 140px;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 1rem;
+    color: #111110;
+    background: white;
+    font-family: "DM Sans", sans-serif;
+  }
+
+  .number-input:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.28);
+    outline-offset: 2px;
+    border-color: #2563eb;
+  }
+
+  .notice {
+    color: #6b7280;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin: 0;
+    margin-top: 8px;
+  }
+</style>

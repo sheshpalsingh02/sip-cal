@@ -1,0 +1,131 @@
+---
+// GrowthChart.astro - Doughnut chart visualization
+// Chart.js rendered client-side with continuous updates
+---
+
+<div class="chart-wrap">
+  <div class="section-title">
+    <h2>Investment Breakdown</h2>
+    <p id="growthRatio" role="status" aria-live="polite">Your money grew 1x</p>
+  </div>
+  
+  <div class="chart-canvas-wrap">
+    <canvas
+      id="growthChart"
+      role="img"
+      aria-label="Doughnut chart showing invested amount and returns"
+      width="400"
+      height="320"
+    ></canvas>
+  </div>
+</div>
+
+<script>
+// Lazy load Chart.js only when needed
+async function initChart() {
+  const { Chart } = await import('https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js');
+  
+  const ctx = document.querySelector('#growthChart')?.getContext('2d');
+  if (!ctx) return;
+
+  // Initialize with default data
+  const chart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Invested Amount', 'Estimated Returns'],
+      datasets: [{
+        data: [1, 1],
+        backgroundColor: ['#2563eb', '#16a34a'],
+        hoverOffset: 4,
+        borderWidth: 0,
+      }],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            color: '#334155',
+            boxWidth: 14,
+            boxHeight: 14,
+            font: { family: '"DM Sans", sans-serif' }
+          },
+        },
+        tooltip: {
+          backgroundColor: 'rgba(0, 0, 0, 0.8)',
+          padding: 12,
+          titleFont: { size: 14, weight: 'bold' },
+          bodyFont: { size: 13 },
+          borderColor: 'rgba(255, 255, 255, 0.3)',
+          borderWidth: 1,
+        }
+      },
+      cutout: '62%',
+      animation: false,
+    },
+  });
+
+  // Listen for calculator updates and update chart
+  window.addEventListener('chartUpdate', (e) => {
+    const { invested, returns } = e.detail;
+    chart.data.datasets[0].data = [invested, returns];
+    chart.update('none');
+  });
+
+  return chart;
+}
+
+// Initialize chart when DOM is ready
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initChart);
+} else {
+  initChart();
+}
+</script>
+
+<style>
+  .chart-wrap {
+    background: #f0f7ff;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #dbeafe;
+  }
+
+  .section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .section-title h2 {
+    margin: 0;
+    font-family: "Syne", sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #111110;
+  }
+
+  .section-title p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 0.95rem;
+  }
+
+  .chart-canvas-wrap {
+    position: relative;
+    min-height: 280px;
+    height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  canvas {
+    max-width: 100%;
+    height: auto;
+  }
+</style>

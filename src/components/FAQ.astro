@@ -1,0 +1,149 @@
+---
+// FAQ.astro - Frequently Asked Questions
+---
+
+<section class="card" aria-labelledby="faq-title">
+  <div class="section-title">
+    <h2 id="faq-title">Frequently Asked Questions</h2>
+    <p>Common SIP questions answered clearly for investors in India.</p>
+  </div>
+  
+  <div class="faq-container">
+    <details class="faq-item">
+      <summary>What is SIP?</summary>
+      <p>
+        A SIP is a systematic investment plan where you invest a fixed amount every month into mutual funds. It helps you stay disciplined and build wealth gradually through rupee cost averaging, reducing the impact of market volatility.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>How is SIP return calculated?</summary>
+      <p>
+        The SIP return is computed based on the future value of monthly contributions compounded at the expected annual rate. This calculator uses the standard financial formula for SIP: FV = P × [((1 + r)^n - 1) / r] × (1 + r), where P is monthly payment, r is monthly rate, and n is total months.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Is SIP better than FD in India?</summary>
+      <p>
+        SIP can deliver higher returns than fixed deposits over the long term but comes with market risk. FDs offer guaranteed fixed interest rates, while SIPs benefit from equity market growth and compounding over years. The choice depends on your risk tolerance and investment timeline.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What is step-up SIP?</summary>
+      <p>
+        Step-up SIP increases your monthly contribution each year by a fixed percentage. It helps you invest more as your income grows, boosting future returns and building a larger corpus. For example, starting with ₹5,000/month with 10% step-up becomes ₹5,500/month in year 2.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What is a good monthly SIP amount to start with?</summary>
+      <p>
+        Start with an amount that fits your monthly budget and allows consistent investing. Many investors in India begin with ₹5,000 and gradually increase contributions as their financial situation improves. The key is disciplined, uninterrupted investing over time.
+      </p>
+    </details>
+  </div>
+</section>
+
+<script>
+// Smooth details/summary handling
+const details = document.querySelectorAll('details');
+
+details.forEach(detail => {
+  detail.addEventListener('toggle', () => {
+    const summary = detail.querySelector('summary');
+    if (detail.open) {
+      summary?.setAttribute('aria-expanded', 'true');
+    } else {
+      summary?.setAttribute('aria-expanded', 'false');
+    }
+  });
+});
+</script>
+
+<style>
+  .card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 18px 42px rgba(17, 17, 16, 0.08);
+    border: 1px solid #dbeafe;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+
+  .section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .section-title h2 {
+    margin: 0;
+    font-family: "Syne", sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #111110;
+  }
+
+  .section-title p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 0.95rem;
+  }
+
+  .faq-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .faq-item {
+    margin: 0;
+  }
+
+  .faq-item summary {
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #f8fafc;
+    color: #111110;
+    user-select: none;
+    transition: background 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .faq-item summary:hover {
+    background: #f0f7ff;
+  }
+
+  .faq-item summary::before {
+    content: '▶';
+    display: inline-block;
+    transition: transform 0.2s ease;
+    font-size: 0.8em;
+  }
+
+  .faq-item[open] summary::before {
+    transform: rotate(90deg);
+  }
+
+  .faq-item summary:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.28);
+    outline-offset: 2px;
+  }
+
+  .faq-item p {
+    margin: 0;
+    padding: 0 16px 16px;
+    color: #6b7280;
+    line-height: 1.8;
+    font-size: 0.95rem;
+  }
+</style>

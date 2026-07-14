@@ -1,0 +1,90 @@
+---
+// Results.astro - Display metric cards
+import { formatCurrency } from '../utils/formatters';
+
+interface Props {
+  invested: number;
+  returns: number;
+  total: number;
+}
+
+const { invested = 0, returns = 0, total = 0 } = Astro.props;
+---
+
+<section class="grid-3" aria-labelledby="results-title">
+  <div class="metric-card" role="status" aria-live="polite">
+    <strong>Total Invested Amount</strong>
+    <span id="investedValue" data-value={invested}>
+      {formatCurrency(invested)}
+    </span>
+  </div>
+
+  <div class="metric-card" role="status" aria-live="polite">
+    <strong>Estimated Returns</strong>
+    <span id="returnsValue" data-value={returns}>
+      {formatCurrency(returns)}
+    </span>
+  </div>
+
+  <div class="metric-card large" role="status" aria-live="polite">
+    <strong>Total Value</strong>
+    <span id="totalValue" data-value={total}>
+      {formatCurrency(total)}
+    </span>
+  </div>
+</section>
+
+<style>
+  .grid-3 {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: 1fr;
+    margin-bottom: 24px;
+  }
+
+  @media (min-width: 720px) {
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .metric-card {
+    background: #f0f7ff;
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border: 1px solid #dbeafe;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .metric-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+  }
+
+  .metric-card strong {
+    font-size: 0.95rem;
+    color: #6b7280;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .metric-card span {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #111110;
+    margin: 0;
+  }
+
+  .metric-card.large {
+    background: #ecfdf5;
+    border-color: #d1fae5;
+    color: #16a34a;
+  }
+
+  .metric-card.large span {
+    color: #16a34a;
+  }
+</style>

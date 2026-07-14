@@ -1,0 +1,155 @@
+---
+// Comparison.astro - SIP vs Lump Sum comparison
+import { formatCurrency } from '../utils/formatters';
+
+interface Props {
+  sipTotal: number;
+  sipInvested: number;
+  sipReturns: number;
+  lumpSumTotal: number;
+  lumpSumInvested: number;
+  lumpSumReturns: number;
+  winner: 'sip' | 'lumpsum' | 'equal';
+}
+
+const {
+  sipTotal = 0,
+  sipInvested = 0,
+  sipReturns = 0,
+  lumpSumTotal = 0,
+  lumpSumInvested = 0,
+  lumpSumReturns = 0,
+  winner = 'equal'
+} = Astro.props;
+
+const sipWins = winner === 'sip';
+const lumpSumWins = winner === 'lumpsum';
+---
+
+<section class="card" aria-labelledby="comparison-title">
+  <div class="section-title">
+    <h2 id="comparison-title">SIP vs Lump Sum Comparison</h2>
+    <p>See how your monthly SIP stacks up against a one-time investment.</p>
+  </div>
+  
+  <div class="comparison-grid">
+    <div class="comparison-card" role="status" aria-live="polite">
+      <h3>SIP Result</h3>
+      <p>Total invested over time</p>
+      <strong id="sipFinalValue">{formatCurrency(sipTotal)}</strong>
+      <p id="sipTotalInvested">Invested amount: {formatCurrency(sipInvested)}</p>
+      <p id="sipEstimatedReturns">Estimated returns: {formatCurrency(sipReturns)}</p>
+      {sipWins && (
+        <div id="comparisonBadge" class="badge comparison-badge" style="background: #2563eb;">
+          ✓ SIP performs better
+        </div>
+      )}
+    </div>
+    
+    <div class="comparison-card" role="status" aria-live="polite">
+      <h3>Lump Sum Result</h3>
+      <p>One-time investment at the same rate</p>
+      <strong id="lumpSumValue">{formatCurrency(lumpSumTotal)}</strong>
+      <p id="lumpSumInvested">Invested amount: {formatCurrency(lumpSumInvested)}</p>
+      <p id="lumpSumReturn">Returns: {formatCurrency(lumpSumReturns)}</p>
+      {lumpSumWins && (
+        <div id="comparisonBadge" class="badge comparison-badge" style="background: #16a34a;">
+          ✓ Lump sum performs better
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 18px 42px rgba(17, 17, 16, 0.08);
+    border: 1px solid #dbeafe;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+
+  .section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .section-title h2 {
+    margin: 0;
+    font-family: "Syne", sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #111110;
+  }
+
+  .section-title p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 0.95rem;
+  }
+
+  .comparison-grid {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 720px) {
+    .comparison-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .comparison-card {
+    background: #f0f7ff;
+    border-radius: 12px;
+    padding: 22px;
+    min-height: 200px;
+    border: 1px solid #dbeafe;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .comparison-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+  }
+
+  .comparison-card h3 {
+    margin: 0 0 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #111110;
+  }
+
+  .comparison-card p {
+    margin: 0 0 6px;
+    color: #6b7280;
+    font-size: 0.95rem;
+  }
+
+  .comparison-card strong {
+    display: block;
+    margin-top: 12px;
+    font-size: 1.35rem;
+    color: #111110;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: white;
+    width: fit-content;
+    margin-top: 14px;
+  }
+</style>

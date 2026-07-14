@@ -1,0 +1,166 @@
+---
+// Layout.astro - Main layout wrapper
+export interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Free SIP Calculator for Indian investors' } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#2563eb" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: title,
+      description: description,
+      applicationCategory: 'FinanceApplication',
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'INR'
+      }
+    })} />
+  </head>
+  <body>
+    <div class="page-wrap">
+      <header class="top-nav">
+        <div class="brand">
+          <strong>SIP Calculator</strong>
+          <span>Plan your wealth</span>
+        </div>
+      </header>
+      <slot />
+      <footer>
+        <p>Free SIP Calculator for Indian investors with step-up SIP & lump sum comparison.</p>
+      </footer>
+    </div>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light;
+    font-family: "DM Sans", sans-serif;
+    background: #ffffff;
+    color: #111110;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #ffffff;
+    color: #111110;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  .page-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 20px 40px;
+  }
+
+  .top-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+
+  .brand {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .brand strong {
+    font-family: "Syne", sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: -0.03em;
+    margin: 0;
+  }
+
+  .brand span {
+    color: #6b7280;
+    font-size: 0.95rem;
+    margin: 0;
+  }
+
+  .hero {
+    padding: 32px;
+    background: #f0f7ff;
+    border-radius: 12px;
+    box-shadow: 0 18px 42px rgba(17, 17, 16, 0.08);
+    border: 1px solid #dbeafe;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    margin: 0 0 12px;
+    font-family: "Syne", sans-serif;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    line-height: 1.05;
+  }
+
+  .hero p {
+    max-width: 720px;
+    margin: 0;
+    color: #6b7280;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 18px 42px rgba(17, 17, 16, 0.08);
+    border: 1px solid #dbeafe;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+
+  .chart-panel {
+    display: grid;
+    gap: 20px;
+  }
+
+  @media (min-width: 720px) {
+    .chart-panel {
+      grid-template-columns: 1.5fr 1fr;
+    }
+  }
+
+  footer {
+    text-align: center;
+    padding-top: 12px;
+    color: #6b7280;
+    font-size: 0.95rem;
+  }
+</style>

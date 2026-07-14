@@ -1,0 +1,148 @@
+---
+// GrowthTable.astro - Year-wise growth breakdown
+import { formatCurrency } from '../utils/formatters';
+
+interface Props {
+  rows: Array<{
+    year: number;
+    invested: number;
+    returns: number;
+    total: number;
+  }>;
+}
+
+const { rows = [] } = Astro.props;
+const displayRows = rows.slice(0, 5);
+const hasMore = rows.length > 5;
+---
+
+<div class="table-wrap">
+  <table role="table" aria-label="Year-wise SIP growth">
+    <thead>
+      <tr>
+        <th>Year</th>
+        <th>Invested So Far</th>
+        <th>Returns So Far</th>
+        <th>Total Value</th>
+      </tr>
+    </thead>
+    <tbody id="growthTable">
+      {displayRows.map((row, idx) => (
+        <tr class={idx === displayRows.length - 1 ? 'final-row' : ''}>
+          <td>{row.year}</td>
+          <td>{formatCurrency(row.invested)}</td>
+          <td>{formatCurrency(row.returns)}</td>
+          <td>{formatCurrency(row.total)}</td>
+        </tr>
+      ))}
+      {rows.slice(5).map((row) => (
+        <tr class="hidden-row" hidden>
+          <td>{row.year}</td>
+          <td>{formatCurrency(row.invested)}</td>
+          <td>{formatCurrency(row.returns)}</td>
+          <td>{formatCurrency(row.total)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+{hasMore && (
+  <button
+    id="expandYears"
+    class="primary-button"
+    type="button"
+    aria-expanded="false"
+    aria-controls="growthTable"
+  >
+    Show all {rows.length} years
+  </button>
+)}
+
+<script>
+// Handle table expansion without breaking flow
+const expandBtn = document.querySelector('#expandYears');
+const table = document.querySelector('#growthTable');
+
+if (expandBtn && table) {
+  let isExpanded = false;
+  
+  expandBtn.addEventListener('click', () => {
+    const hiddenRows = table.querySelectorAll('.hidden-row');
+    isExpanded = !isExpanded;
+    
+    hiddenRows.forEach(row => {
+      row.hidden = !isExpanded;
+    });
+    
+    expandBtn.setAttribute('aria-expanded', String(isExpanded));
+    expandBtn.textContent = isExpanded ? 'Show less' : `Show all ${table.querySelectorAll('tr').length - 1} years`;
+  });
+}
+</script>
+
+<style>
+  .table-wrap {
+    overflow-x: auto;
+    margin-bottom: 16px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 620px;
+    font-family: "DM Sans", sans-serif;
+  }
+
+  th,
+  td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+    color: #111110;
+    font-size: 0.95rem;
+  }
+
+  th {
+    color: #6b7280;
+    font-weight: 600;
+    background: #f9fafb;
+  }
+
+  tbody tr:hover {
+    background: #f8fafc;
+  }
+
+  tbody tr.final-row td {
+    font-weight: 700;
+    background: #eff6ff;
+  }
+
+  .primary-button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 12px;
+    background: #2563eb;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 44px;
+    font-family: "DM Sans", sans-serif;
+    transition: background 0.2s ease;
+  }
+
+  .primary-button:hover {
+    background: #1d4ed8;
+  }
+
+  .primary-button:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.28);
+    outline-offset: 2px;
+  }
+
+  .primary-button:active {
+    background: #1e40af;
+  }
+</style>
